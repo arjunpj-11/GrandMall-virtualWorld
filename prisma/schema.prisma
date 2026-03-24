@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  theme       String     @default("modern")
+  coverImage  String?
+  buildings   Building[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Building {
+  id          String    @id @default(cuid())
+  city        City      @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  cityId      String
+  name        String
+  tagline     String
+  icon        String
+  category    String
+  positionX   Float     @default(0)
+  positionZ   Float     @default(0)
+  rotation    Float     @default(0)
+  modelUrl    String?
+  textureUrl  String?
+  accentColor String    @default("#c8a96e")
+  wallColor   String    @default("#f0e6d2")
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  building    Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  buildingId  String
+  name        String
+  brand       String
+  description String   @default("")
+  price       Float
+  mrp         Float?
+  emoji       String   @default("📦")
+  imageUrl    String?
+  rating      Float    @default(4.0)
+  reviewCount Int      @default(0)
+  stock       Int      @default(100)
+  badge       String?
+  createdAt   DateTime @default(now())
+}
