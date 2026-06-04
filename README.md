@@ -1,3 +1,5 @@
+![StudyCircle Preview](./previewiage.jpeg)
+
 # 🌍 Grand V1 – Virtual World Platform
 
 A full-stack web application built with Next.js and Three.js that lets users explore a dynamic 3D virtual world where cities, buildings, and products are created and managed entirely from the backend.
