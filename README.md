@@ -1,4 +1,4 @@
-![StudyCircle Preview](./previewiage.jpeg)
+![StudyCircle Preview](./social-preview.jpeg)
 
 # 🌍 Grand V1 – Virtual World Platform
 
